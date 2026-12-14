@@ -1,6 +1,7 @@
 # Lab 07 — UML and Use Case Diagrams
 
 ## Project
+
 **Student:** TIV Chhengsim - SAY Ratanakpanha - VONG Bunly - SENG Monika - SAMRETH Sreysoth
 
 **System:** ITC Campus Library System
@@ -13,9 +14,21 @@
 
 ## Project Structure
 
-- `tools/` — PlantUML JAR
-- `diagrams/` — UML source files (`.puml`) and exported images (`.png`)
-- `specs/` — Use case specifications and Gherkin scenarios
+```text
+Lab-07-SE/
+├── README.md
+├── actors.md
+├── tools/
+│   └── plantuml.jar
+├── diagrams/
+│   ├── hello.puml
+│   ├── hello.png
+│   ├── context.puml
+│   ├── context.png
+│   ├── library-v1.puml
+│   └── library-v1.png
+└── specs/
+```
 
 ## How to Render Diagrams
 
@@ -25,7 +38,17 @@ From the repository root, run:
 java -jar tools/plantuml.jar -Playout=smetana -tpng diagrams/hello.puml
 ```
 
-This generates `diagrams/hello.png`.
+To render another diagram, replace `hello.puml` with the desired PlantUML source file.
+
+For example:
+
+```bash
+java -jar tools/plantuml.jar -Playout=smetana -tpng diagrams/context.puml
+```
+
+This generates the corresponding PNG image in the `diagrams/` directory.
+
+---
 
 ## Task 0 — Setup
 
@@ -34,3 +57,111 @@ This generates `diagrams/hello.png`.
 - Created the required project folders.
 - Created `hello.puml`.
 - Successfully generated `hello.png`.
+
+---
+
+## Task 1 — Actors and System Boundary
+
+Identified the actors who interact with the ITC Campus Library System and defined the system boundary.
+
+### Actors Identified
+
+| ID | Actor | Kind | Classification |
+|---|---|---|---|
+| A1 | Member (Student, Staff) | Person | Primary |
+| A2 | Librarian | Person | Primary |
+| A3 | Visitor (anonymous) | Person | Primary |
+| A4 | University IdP | System | Supporting |
+| A5 | CampusPay | System | Supporting |
+| A6 | Mail relay | System | Supporting |
+
+### System Boundary
+
+The system boundary is named **Campus Library System**.
+
+**Inside the system:**
+- Book catalogue and copy management.
+- Borrowing and returning books.
+- Loan management and due dates.
+- Book reservations and reservation holds.
+- Fine calculation and fine management.
+- Fine payment coordination.
+- Loan extensions and fine waivers.
+- Email notification logic.
+- Member account information and catalogue search.
+
+**Out of scope:**
+- Managing University IdP accounts.
+- Processing refunds inside CampusPay.
+- Purchasing new book titles.
+- Delivering emails through the university mail relay.
+- Managing kiosk hardware.
+
+### Actor Classification Decisions
+
+- **Self-service kiosk:** Not an actor because it is an access channel or user interface, not an independent user role.
+- **Time:** Not an actor because due-date reminders are triggered automatically by the system's internal schedule.
+- **Anonymous visitor:** A primary actor because visitors can search the catalogue without authentication.
+
+### Deliverables
+
+| File | Description |
+|---|---|
+| `actors.md` | Actor identification, classification, system boundary, and scope |
+| `diagrams/context.puml` | PlantUML source for the context diagram |
+| `diagrams/context.png` | Exported context diagram |
+
+---
+
+## Task 2 — First Use Case Diagram
+
+The first use case diagram identifies the main user goals of the Campus Library System. It contains 10 use cases derived from requirements R1–R10.
+
+### Use Case Catalogue
+
+| ID | Use Case Name | Primary Actor | Goal | Requirements |
+|---|---|---|---|---|
+| UC-01 | Borrow book | Member | Borrow an available book using a university card at a desk terminal or self-service kiosk. | R1, R4, R10 |
+| UC-02 | Return book | Member | Return a borrowed book and close the loan immediately. | R2, R10 |
+| UC-03 | Reserve book | Member | Reserve a book that is currently on loan and receive a notification when it becomes available. | R3, R10 |
+| UC-04 | Pay fine | Member | Pay outstanding library fines online through CampusPay. | R4, R5, R10 |
+| UC-05 | Search catalogue | Member, Visitor | Search the library catalogue for books and their availability. | R9 |
+| UC-06 | View my account | Member | View current loans, reservations, and outstanding fines. | R9, R10 |
+| UC-07 | Manage catalogue | Librarian | Add titles and copies, update book details, and withdraw damaged copies. | R6 |
+| UC-08 | Extend loan | Librarian | Extend a member's loan period and record the reason. | R7 |
+| UC-09 | Waive fine | Librarian | Waive a member's fine and record the reason. | R7 |
+| UC-10 | Send due-date reminders | System-triggered | Automatically send members email reminders two days before their loan due dates. | R8 |
+
+### Supporting Actors
+
+- **University IdP:** Authenticates members through their university cards.
+- **CampusPay:** Processes online fine payments.
+- **Mail relay:** Delivers reservation and due-date notification emails.
+
+### Diagram Design
+
+The first use case diagram uses:
+- A system boundary named Campus Library System.
+- Primary actors positioned on the left.
+- Supporting actors positioned on the right.
+- Use cases named using verb + object.
+- Plain associations between actors and use cases.
+
+Only associations are used in this first version. Relationships such as `<<include>>`, `<<extend>>`, and actor generalization will be introduced in Task 3.
+
+### Deliverables
+
+| File | Description |
+|---|---|
+| `diagrams/library-v1.puml` | PlantUML source for the first use case diagram |
+| `diagrams/library-v1.png` | Exported first use case diagram |
+
+---
+
+## Tools and Technologies
+
+- **Java:** JDK 25
+- **Diagram tool:** PlantUML 1.2026.10
+- **Diagram format:** PlantUML (`.puml`)
+- **Export format:** PNG
+- **Version control:** Git and GitHub
