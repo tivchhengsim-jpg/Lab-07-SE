@@ -158,6 +158,29 @@ Only associations are used in this first version. Relationships such as `<<inclu
 
 ---
 
+## Task 3 — Include, Extend and Generalization
+
+The updated use case diagram is in [PlantUML source](diagrams/library-v2.puml) and [PNG](diagrams/library-v2.png).
+
+Student and Staff inherit Member's six associations because R1–R10 give both roles the same library services. Visitor retains its own association with Search catalogue, which is available without authentication. The five member workflows that require authentication share Authenticate. University IdP supports that use case directly.
+
+Return book closes the loan independently of payment. If a fine is outstanding, Pay fine may be invoked at the `fine outstanding` extension point. Member can also pay a fine later through the direct Pay fine association.
+
+| Relationship | From → To | Reason | Alternative considered |
+|---|---|---|---|
+| `<<include>>` | Borrow book → Authenticate | The system verifies the member who will hold the loan. | A direct University IdP association would repeat the authentication dependency. |
+| `<<include>>` | Return book → Authenticate | The system verifies the member returning the borrowed item. | Inline authentication would duplicate the shared behavior. |
+| `<<include>>` | Reserve book → Authenticate | The reservation must belong to a verified member so the system can place the hold and notify them. | Guest reservation would lack a verified member account for the hold. |
+| `<<include>>` | Pay fine → Authenticate | The system verifies the member before accessing outstanding fines and initiating payment through CampusPay. | A direct University IdP association would obscure the shared authentication step. |
+| `<<include>>` | View my account → Authenticate | Current loans, reservations, and fines are private to the authenticated member. | Anonymous access would expose private account details. |
+| `<<extend>>` | Pay fine → Return book | Payment is optional at the `fine outstanding` extension point. The return closes the loan whether or not payment occurs. | An include from Return book to Pay fine would require payment on every return. |
+| Actor generalization | Student → Member | A student inherits all six member associations. | Separate direct associations for Student would duplicate the same permissions. |
+| Actor generalization | Staff → Member | A staff member inherits the same six member associations. | A staff-only association would require a separate stakeholder requirement. |
+| Rejected `<<include>>` | Search catalogue → Authenticate | R9 allows anonymous catalogue search. | Requiring Authenticate on every search would remove anonymous access. |
+| Rejected use-case generalization | Pay online / Pay at desk → Pay fine | R5 specifies online payment through CampusPay. R1–R10 supply no desk payment workflow from which to identify shared behavior and meaningful specializations. | Use a single Pay fine use case for the payment flow defined in R5. |
+
+---
+
 ## Tools and Technologies
 
 - **Java:** JDK 25
