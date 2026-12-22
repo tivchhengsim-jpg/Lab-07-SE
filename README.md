@@ -181,6 +181,51 @@ Return book closes the loan independently of payment. If a fine is outstanding, 
 
 ---
 
+## Task 4 — Use Case Specifications
+
+Created detailed use case specifications for
+three core workflows of the Campus Library System.
+
+### Specifications
+
+| ID | Use Case | Specification |
+|---|---|---|
+| UC-01 | Borrow book | [Specification](specs/UC-01-borrow-book.md) |
+| UC-02 | Return book | [Specification](specs/UC-02-return-book.md) |
+| UC-04 | Pay fine | [Specification](specs/UC-04-pay-fine.md) |
+
+Each specification includes:
+
+- Identification and actors.
+- Preconditions.
+- Trigger.
+- Main success scenario.
+- Alternative and exception flows.
+- Postconditions.
+- Business rules.
+- Use case relationships.
+
+### Gherkin Acceptance Scenarios
+
+The [UC-01 Borrow book feature](specs/UC-01-borrow-book.feature)
+contains five acceptance scenarios:
+
+1. Successfully borrow an available book.
+2. Borrowing blocked due to outstanding fines.
+3. Borrowing an unavailable book.
+4. Authentication fails.
+5. Borrowing with fines exactly at the limit.
+
+### Consistency with Task 3
+
+- Borrow book, Return book, and Pay fine include Authenticate.
+- Pay fine extends Return book at the "fine outstanding"
+  extension point.
+- Returning a book closes the loan independently of payment.
+- CampusPay processes online fine payments.
+
+---
+
 ## Tools and Technologies
 
 - **Java:** JDK 25
