@@ -233,3 +233,37 @@ contains five acceptance scenarios:
 - **Diagram format:** PlantUML (`.puml`)
 - **Export format:** PNG
 - **Version control:** Git and GitHub
+
+
+## Task 5 — Traceability and Review
+
+### 1. Requirements Traceability
+
+The requirements traceability matrix is documented in [traceability.md](traceability.md).
+
+It maps requirements R1–R10 to use cases UC-01–UC-11 and identifies existing and planned acceptance tests.
+
+### 2. UML Diagram Review
+
+The UML review is documented in [review.md](review.md).
+
+It identifies 13 issues in the flawed use-case diagram, including incorrect actors, relationships, arrow directions, and system boundaries, with proposed corrections.
+
+### 3. Final Use-Case Diagram
+
+The final use-case diagram is available in:
+
+- [PlantUML source](diagrams/library-final.puml)
+- [Rendered PNG](diagrams/library-final.png)
+
+The diagram includes 11 use cases, actor generalization, authentication relationships, and the conditional fine-payment extension.
+
+### 4. Validation
+
+The final PlantUML source was checked using:
+
+```cmd
+java -jar tools\plantuml.jar -checkonly diagrams\library-final.puml
+```
+
+**Result:** Validation completed without errors. The diagram was also rendered successfully as a PNG.

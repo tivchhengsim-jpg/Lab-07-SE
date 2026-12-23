@@ -1,0 +1,86 @@
+@startuml library-final
+
+left to right direction
+skinparam packageStyle rectangle
+
+' ---- Primary actors (left) ----
+actor Student
+actor Staff
+actor Member
+actor Librarian
+actor Visitor
+
+' ---- Final reviewed system boundary ----
+rectangle "Campus Library System" {
+
+    usecase "UC-01\nBorrow book" as UC01
+    usecase UC02 as "UC-02
+Return book
+-- Extension point --
+fine outstanding"
+    usecase "UC-03\nReserve book" as UC03
+    usecase "UC-04\nPay fine" as UC04
+    usecase "UC-05\nSearch catalogue" as UC05
+    usecase "UC-06\nView my account" as UC06
+    usecase "UC-07\nManage catalogue" as UC07
+    usecase "UC-08\nExtend loan" as UC08
+    usecase "UC-09\nWaive fine" as UC09
+    usecase "UC-10\nSend due-date reminders" as UC10
+    usecase "UC-11\nAuthenticate" as UC11
+}
+
+' ---- Supporting actors (right) ----
+actor "University IdP" as IdP <<system>>
+actor CampusPay <<system>>
+actor "Mail relay" as MailRelay <<system>>
+
+' ---- Actor generalization ----
+Student --|> Member
+Staff --|> Member
+
+' ---- Member associations ----
+Member -- UC01
+Member -- UC02
+Member -- UC03
+Member -- UC04
+Member -- UC05
+Member -- UC06
+
+' ---- Visitor associations ----
+Visitor -- UC05
+
+' ---- Librarian associations ----
+Librarian -- UC07
+Librarian -- UC08
+Librarian -- UC09
+
+' ---- Supporting actor associations ----
+UC11 -- IdP
+
+UC04 -- CampusPay
+
+UC03 -- MailRelay
+UC10 -- MailRelay
+
+' ---- Use-case relationships ----
+UC01 ..> UC11 : <<include>>
+UC02 ..> UC11 : <<include>>
+UC03 ..> UC11 : <<include>>
+UC04 ..> UC11 : <<include>>
+UC06 ..> UC11 : <<include>>
+
+UC04 ..> UC02 : <<extend>>\n[fine outstanding]
+
+' Align primary and supporting actors on their respective sides.
+Member -[hidden]right- Visitor
+Visitor -[hidden]right- Librarian
+IdP -[hidden]right- CampusPay
+CampusPay -[hidden]right- MailRelay
+
+' Keep the member goals grouped on the left of Authenticate.
+UC01 -[hidden]right- UC03
+UC03 -[hidden]right- UC06
+UC06 -[hidden]right- UC04
+UC04 -[hidden]right- UC05
+
+@enduml
