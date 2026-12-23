@@ -260,10 +260,19 @@ The diagram includes 11 use cases, actor generalization, authentication relation
 
 ### 4. Validation
 
-The final PlantUML source was checked using:
+The UML diagrams are written in PlantUML (`.puml`) and exported as PNG images.
 
-```cmd
-java -jar tools\plantuml.jar -checkonly diagrams\library-final.puml
-```
+**Requirements:**
+- Visual Studio Code
+- PlantUML extension (jebbs)
 
-**Result:** Validation completed without errors. The diagram was also rendered successfully as a PNG.
+**To generate and validate a diagram:**
+1. Open a `.puml` file in VS Code.
+2. Press `Alt + D` to preview the diagram.
+3. Open the Command Palette (`Ctrl + Shift + P`).
+4. Select **PlantUML: Export Current Diagram**.
+5. Choose PNG format.
+
+**Validation result:** The final diagram was successfully rendered and syntax-checked without errors.
+
+The generated diagrams are available in the `diagrams/` folder. The local `tools/plantuml.jar` file is not required when using the VS Code PlantUML extension.
